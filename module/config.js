@@ -64,6 +64,14 @@ PB.armorTiers = {
   },
 };
 
+PB.hullTiers = {
+  0: { key: "PB.ArmorTierNone", damageReductionDie: "0" },
+  1: { key: "d2", damageReductionDie: "1d2" },
+  2: { key: "d4", damageReductionDie: "1d4" },
+  3: { key: "d6", damageReductionDie: "1d6" },
+  4: { key: "d8", damageReductionDie: "1d8" },
+};
+
 PB.premiumModuleName = "pirateborg";
 
 PB.handed = {

@@ -173,6 +173,12 @@
                 <span class="tier-num">d6</span>
               </label>
             </li>
+            <li>
+              <label
+                ><input class="tier-radio" type="radio" name="hull.value" value="4" {{#ifLt data.system.attributes.hull.max 4}}disabled{{/ifLt}} {{#ifEq data.system.attributes.hull.value 4}}checked{{/ifEq}}/>
+                <span class="tier-num">d8</span>
+              </label>
+            </li>
           </ul>
         </div>
         <div class="ship-actions">
