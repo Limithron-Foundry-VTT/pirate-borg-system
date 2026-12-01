@@ -125,7 +125,7 @@
       <div class="form-group">
         <label>{{localize "PB.ItemHullCurrentTier"}}:</label>
         <select name="system.attributes.hull.value" data-dtype="Number">
-          {{selectOptions config.armorTiers selected=data.system.attributes.hull.value labelAttr="key" localize=true}}
+          {{selectOptions config.hullTiers selected=data.system.attributes.hull.value labelAttr="key" localize=true}}
         </select>
       </div>
 
@@ -133,7 +133,7 @@
       <div class="form-group">
         <label>{{ localize "PB.ItemHullMaxTier" }}:</label>
         <select name="system.attributes.hull.max" data-dtype="Number">
-          {{selectOptions config.armorTiers selected=data.system.attributes.hull.max labelAttr="key" localize=true}}
+          {{selectOptions config.hullTiers selected=data.system.attributes.hull.max labelAttr="key" localize=true}}
         </select>
       </div>
     </div>

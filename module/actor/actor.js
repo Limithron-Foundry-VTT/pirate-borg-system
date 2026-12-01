@@ -781,7 +781,7 @@ export class PBActor extends Actor {
       }
       case CONFIG.PB.actorTypes.vehicle_npc:
       case CONFIG.PB.actorTypes.vehicle:
-        return CONFIG.PB.armorTiers[this.attributes.hull.value].damageReductionDie;
+        return CONFIG.PB.hullTiers[this.attributes.hull.value]?.damageReductionDie ?? "0";
       case CONFIG.PB.actorTypes.creature:
         return this.attributes.armor.formula;
       case CONFIG.PB.actorTypes.container:
