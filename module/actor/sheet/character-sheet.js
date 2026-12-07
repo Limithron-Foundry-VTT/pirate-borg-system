@@ -30,11 +30,6 @@ export class PBActorSheetCharacter extends PBActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["pirateborg", "sheet", "actor", "character"],
     position: { width: 600, height: 700 },
-    form: {
-      handler: PBActorSheetCharacter.#onSubmitForm,
-      submitOnChange: true,
-      closeOnSubmit: false,
-    },
     window: {
       controls: [
         {
@@ -205,10 +200,6 @@ export class PBActorSheetCharacter extends PBActorSheet {
     ].forEach(([selector, event, handler]) => {
       this.element.querySelectorAll(selector).forEach((el) => el.addEventListener(event, handler.bind(this)));
     });
-  }
-
-  static async #onSubmitForm(event, form, formData) {
-    await this.actor.update(formData.object);
   }
 
   static #onBaseClass() {
