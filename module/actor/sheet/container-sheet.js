@@ -7,11 +7,6 @@ export class PBActorSheetContainer extends PBActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["pirateborg", "sheet", "actor", "container"],
     position: { width: 600, height: 700 },
-    form: {
-      handler: PBActorSheetContainer.#onSubmitForm,
-      submitOnChange: true,
-      closeOnSubmit: false,
-    },
   };
 
   static PARTS = {
@@ -131,10 +126,6 @@ export class PBActorSheetContainer extends PBActorSheet {
     if (!sheet) return;
     sheet.classList.toggle("narrow", sheetWidth < 500);
     sheet.classList.toggle("compact", sheetWidth < 550);
-  }
-
-  static async #onSubmitForm(event, form, formData) {
-    await this.actor.update(formData.object);
   }
 
   static _getPermissionIcon(level) {

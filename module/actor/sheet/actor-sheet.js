@@ -10,7 +10,27 @@ export default class PBActorSheet extends HandlebarsApplicationMixin(ActorSheetV
   static DEFAULT_OPTIONS = {
     classes: ["themed", "theme-light"],
     window: { resizable: true },
+    form: { handler: PBActorSheet.#onSubmitForm, submitOnChange: true, closeOnSubmit: false },
   };
+
+  /**
+   * Fields changed by Active Effects show the effect-adjusted value. Don't save that back over the actor's own value:
+   * skip it when unchanged, and when edited, store it minus the effects' adjustment (only "Add" effects can be undone).
+   */
+  static async #onSubmitForm(event, form, formData) {
+    const data = formData.object;
+    const { getProperty } = foundry.utils;
+    for (const key of Object.keys(foundry.utils.flattenObject(this.actor.overrides))) {
+      if (!(key in data)) continue;
+      const shown = getProperty(this.actor, key);
+      const typed = Number(data[key]);
+      const changes = this.actor.appliedEffects.flatMap((e) => e.changes ?? e.system?.changes ?? []).filter((c) => c.key === key);
+      const additive = changes.every((c) => c.mode === CONST.ACTIVE_EFFECT_MODES.ADD);
+      if (typed === shown || !additive || !Number.isFinite(typed)) delete data[key];
+      else data[key] = typed - (shown - getProperty(this.actor._source, key));
+    }
+    await this.actor.update(data);
+  }
 
   static thresholdLabels = {
     "system.attributes.combat.critOn": "PB.ItemCritOn",

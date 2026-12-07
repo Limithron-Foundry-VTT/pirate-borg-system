@@ -5,11 +5,6 @@ export class PBActorSheetCreature extends PBActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["pirateborg", "sheet", "actor", "creature"],
     position: { width: 500, height: 600 },
-    form: {
-      handler: PBActorSheetCreature.#onSubmitForm,
-      submitOnChange: true,
-      closeOnSubmit: false,
-    },
   };
 
   static PARTS = {
@@ -45,10 +40,6 @@ export class PBActorSheetCreature extends PBActorSheet {
     this.element.querySelectorAll(".morale").forEach((el) => el.addEventListener("click", this._onMoraleRoll.bind(this)));
     this.element.querySelectorAll(".reaction").forEach((el) => el.addEventListener("click", this._onReactionRoll.bind(this)));
     this.element.querySelectorAll(".initiative-button").forEach((el) => el.addEventListener("click", this._onInitiativeRoll.bind(this)));
-  }
-
-  static async #onSubmitForm(event, form, formData) {
-    await this.actor.update(formData.object);
   }
 
   async _onInitiativeRoll(event) {
