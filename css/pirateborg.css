@@ -1875,8 +1875,8 @@ form.editable .results input[type=text]:hover, form.editable .results input[type
 .chat-sidebar .chat-message .message-header .message-sender {
   font-family: var(--h1-font);
   font-size: 24px;
-  text-overflow: ellipsis;
-  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
   line-height: 28px;
 }
 .chat-sidebar .chat-message .message-header .message-metadata {

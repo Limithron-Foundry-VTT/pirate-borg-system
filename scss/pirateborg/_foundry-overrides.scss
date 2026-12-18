@@ -442,8 +442,8 @@ form.editable .results {
     .message-sender {
       font-family: var(--h1-font);
       font-size: 24px;
-      text-overflow: ellipsis;
-      overflow: hidden;
+      white-space: normal;
+      overflow-wrap: anywhere;
       line-height: 28px;
     }
 
