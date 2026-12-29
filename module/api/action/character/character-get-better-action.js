@@ -51,12 +51,14 @@ export const characterGetBetterAction = async (actor, options = {}) => {
   return outcomes;
 };
 
+const rawValue = (actor, key) => Number(foundry.utils.getProperty(actor._source, `system.${key}`)) || 0;
+
 /**
  * @param {PBActor} actor
  * @returns {Promise.<Object>}
  */
 const rollHP = async (actor) => {
-  const outcome = await createRollHPOutcome({ hp: actor.attributes.hp.max });
+  const outcome = await createRollHPOutcome({ hp: rawValue(actor, "attributes.hp.max") });
   await actor.updateData("attributes.hp.max", outcome.newHp);
   return outcome;
 };
@@ -67,22 +69,9 @@ const rollHP = async (actor) => {
  * @returns {Promise.<Object>}
  */
 const rollAbility = async (actor, ability) => {
-  // Calculate the ability modifier based on active effects
-  let abilityModifier = 0;
-  const abilityEffects = actor.effects.filter(
-    (effect) => !effect.disabled && !effect.isSuppressed && effect.changes.some((change) => change.key === `system.abilities.${ability}.value`),
-  );
-  if (abilityEffects.length) {
-    // Currently only "ADD" style effects are supported (CONST.ACTIVE_EFFECT_MODES.ADD)
-    abilityModifier = abilityEffects.reduce(
-      (total, effect) => total + parseInt(effect.changes.find((change) => change.key === `system.abilities.${ability}.value`).value),
-      abilityModifier,
-    );
-  }
-
   const outcome = await createRollAbilityOutcome({
     ability: game.i18n.localize(CONFIG.PB.abilityKey[ability]),
-    value: actor.abilities[ability].value - abilityModifier, // Reduce the current attribute value by the effect modifier (to invert the ADD)
+    value: rawValue(actor, `abilities.${ability}.value`),
   });
   await actor.updateData(`abilities.${ability}.value`, outcome.newValue);
   return outcome;
