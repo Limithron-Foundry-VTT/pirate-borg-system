@@ -158,7 +158,7 @@ export class PBActor extends Actor {
 
     // Only on an hp change
     const hp = changed.system?.attributes?.hp?.value;
-    if (hp !== undefined && hp <= 0 && (this.isCreature || this.isVehicleNpc) && isAutoDefeatNpcsEnabled() && game.users.activeGM?.isSelf) {
+    if (hp !== undefined && this.hp.value <= 0 && (this.isCreature || this.isVehicleNpc) && isAutoDefeatNpcsEnabled() && game.users.activeGM?.isSelf) {
       await this._markNpcCombatantsDefeated();
     }
   }
