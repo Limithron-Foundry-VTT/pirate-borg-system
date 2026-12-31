@@ -6,6 +6,8 @@ export const DAMAGE_TYPE = {
   TAKE: "damage-take",
 };
 
+const getStoredHp = (actor) => Number(actor._source.system.attributes.hp.value) || 0;
+
 /**
  * @param {Object} outcome
  * @param {String} tokenId
@@ -35,7 +37,7 @@ export const applyOnToken = async (outcome, tokenId, fn) => {
 export const applyHealOutcome = async (outcome) => {
   await applyOnToken(outcome, outcome.initiatorToken, async (outcome, actor) => {
     await actor.updateHp({
-      value: Math.min(actor.hp.value + outcome.heal, actor.hp.max),
+      value: getStoredHp(actor) + Math.max(0, Math.min(outcome.heal, actor.hp.max - actor.hp.value)),
     });
   });
 };
@@ -47,7 +49,7 @@ export const applyHealOutcome = async (outcome) => {
 export const applyInflictDamageOutcome = async (outcome) => {
   await applyOnToken(outcome, outcome.targetToken, async (outcome, actor) => {
     await actor.updateHp({
-      value: Math.min(actor.hp.value - outcome.totalDamage, actor.hp.max),
+      value: getStoredHp(actor) - outcome.totalDamage,
     });
   });
 };
@@ -59,7 +61,7 @@ export const applyInflictDamageOutcome = async (outcome) => {
 export const applyTakeDamageOutcome = async (outcome) => {
   await applyOnToken(outcome, outcome.initiatorToken, async (outcome, actor) => {
     await actor.updateHp({
-      value: Math.min(actor.hp.value - outcome.totalDamage, actor.hp.max),
+      value: getStoredHp(actor) - outcome.totalDamage,
     });
   });
 };
