@@ -73,7 +73,7 @@ class DefendDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   async _getDefendArmor() {
-    return (await getSystemFlag(this.actor, CONFIG.PB.flags.DEFEND_ARMOR)) ?? this.actor.equippedArmor?.damageReductionDie ?? 0;
+    return (await getSystemFlag(this.actor, CONFIG.PB.flags.DEFEND_ARMOR)) ?? this.actor.getActorArmorFormula();
   }
 
   async _getIncomingAttack() {
