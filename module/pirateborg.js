@@ -13,6 +13,7 @@ import { configureAutomation } from "./system/configure-automation.js";
 import { registerFonts } from "./system/fonts.js";
 import { registerEnrichers, registerEnricherClickHandlers } from "./system/enrichers.js";
 import { alterTokenHUDStatusEffects } from "./system/token-hud.js";
+import { handleModifyTokenAttribute } from "./system/token-attribute.js";
 import { handleCanvasDropLoot } from "./system/canvas-drop-loot.js";
 import { registerChatRenderers } from "./chat-message/renderers/register-chat-renderers.js";
 
@@ -32,6 +33,7 @@ Hooks.once("init", async () => {
   }
   registerChatRenderers();
   Hooks.on("dragRuler.ready", onDragRulerReady);
+  Hooks.on("modifyTokenAttribute", handleModifyTokenAttribute);
 
   const applyPauseStyling = (html) => {
     const root = Array.isArray(html) ? html[0] : html?.jquery ? html.get(0) : html;
