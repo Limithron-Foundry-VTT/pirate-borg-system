@@ -22,55 +22,24 @@ module.exports = {
       "@semantic-release/release-notes-generator",
       {
         preset: "angular",
-        presetConfig: {
-          types: [
-            { type: "feat", section: "New Features" },
-            { type: "fix", section: "Bug Fixes" },
-            { type: "perf", section: "Performance Improvements" },
-            { type: "revert", section: "Reverts" },
-            { type: "docs", section: "Documentation" },
-            { type: "ci", section: "Developer Tooling" },
-            { type: "build", section: "Developer Tooling" },
-            { type: "style", hidden: true },
-            { type: "chore", hidden: true },
-            { type: "refactor", hidden: true },
-            { type: "test", hidden: true },
-            { type: "build", hidden: true },
-            { type: "ci", hidden: true },
-          ],
-        },
         writerOpts: {
           commitGroupsSort: (a, b) => {
-            const order = ["New Features", "Bug Fixes", "Performance Improvements", "Documentation", "Reverts", "Developer Tooling"];
+            const order = ["Features", "Bug Fixes", "Performance Improvements", "Reverts"];
             const ai = order.indexOf(a.title);
             const bi = order.indexOf(b.title);
             return (ai === -1 ? order.length : ai) - (bi === -1 ? order.length : bi);
           },
           commitsSort: ["scope", "subject"],
-          // Custom mainTemplate to produce the "## What's Changed" header, --- between sections, and a Full Changelog footer
-          // (the angular preset's default emits "# [version](compare) (date)" which is redundant on the GitHub Releases page).
-          mainTemplate: [
-            "## What's Changed",
-            "",
-            "{{#each commitGroups}}{{#unless @first}}---",
-            "",
-            "{{/unless}}### {{title}}",
-            "",
-            "{{#each commits}}",
-            "{{> commit root=@root}}",
-            "{{/each}}",
-            "",
-            "{{/each}}{{#if noteGroups.length}}---",
-            "",
-            "{{#each noteGroups}}### {{title}}",
-            "",
-            "{{#each notes}}",
-            "* {{#if commit.scope}}**{{commit.scope}}:** {{/if}}{{text}}",
-            "{{/each}}",
-            "",
-            "{{/each}}{{/if}}{{#if previousTag}}**Full Changelog**: {{@root.host}}/{{@root.owner}}/{{@root.repository}}/compare/{{previousTag}}...{{currentTag}}",
-            "{{/if}}",
-          ].join("\n"),
+          // The preset's default header ("# [version](compare) (date)") is redundant on the GitHub Releases page.
+          headerPartial: () => "## What's Changed",
+          // Replaces the preset's footer, so breaking changes have to be rendered here too.
+          footerPartial: ({ noteGroups, host, owner, repository, previousTag, currentTag }) =>
+            [
+              ...noteGroups.map(({ title, notes }) =>
+                [`### ${title}\n`, ...notes.map(({ commit, text }) => `* ${commit.scope ? `**${commit.scope}:** ` : ""}${text}`)].join("\n"),
+              ),
+              ...(previousTag ? [`**Full Changelog**: ${host}/${owner}/${repository}/compare/${previousTag}...${currentTag}`] : []),
+            ].join("\n\n"),
         },
       },
     ],
