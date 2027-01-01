@@ -26,7 +26,6 @@ const ZIP_ENTRIES = [
   "how-to-use-this-system.md",
   "README.md",
   "system.json",
-  "template.json",
   "css",
   "fonts",
   "icons",

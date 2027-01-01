@@ -22,6 +22,102 @@
     "css/editor.css",
     "css/pirateborg.css"
   ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "container": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "creature": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "vehicle": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "vehicle_npc": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    },
+    "Item": {
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "misc": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "ammo": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "container": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armor": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "hat": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "invokable": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "background": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "feature": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "class": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "cargo": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "shanty": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "grog": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
   "packs": [
     {
       "name": "containers",

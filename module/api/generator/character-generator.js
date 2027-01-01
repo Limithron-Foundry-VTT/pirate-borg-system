@@ -455,7 +455,6 @@ const characterToActorData = (characterData) => ({
         value: characterData.hitPoints,
       },
       luck: {
-        max: characterData.luck,
         value: characterData.luck,
       },
       rituals: {

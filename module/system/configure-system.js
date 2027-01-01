@@ -27,6 +27,8 @@ import { PBChatLog } from "../chat-message/pb-chat-log.js";
 import { CHAT_DOMAIN_REGISTRY, getTrayTagNames } from "../chat-message/renderers/chat-domain-registry.js";
 import "../chat-message/outcome-tray.js";
 import { registerTokenRuler } from "./token-ruler.js";
+import { actorDataModels } from "../models/actor-models.js";
+import { itemDataModels } from "../models/item-models.js";
 
 export const configureSystem = () => {
   game.pirateborg = {
@@ -51,6 +53,8 @@ export const configureSystem = () => {
 
   CONFIG.Actor.documentClass = PBActor;
   CONFIG.Item.documentClass = PBItem;
+  Object.assign(CONFIG.Actor.dataModels, actorDataModels);
+  Object.assign(CONFIG.Item.dataModels, itemDataModels);
   CONFIG.ActiveEffect.documentClass = PBActiveEffect;
   CONFIG.ChatMessage.documentClass = PBChatMessage;
 
